@@ -1,0 +1,9 @@
+node_modules
+.svelte-kit
+build
+.claude
+vite.config.js.timestamp-*
+# too big for git: source files stay local, tiles go to Cloudflare
+data/raw/
+data/tiles/
+__pycache__

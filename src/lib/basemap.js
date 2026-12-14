@@ -12,7 +12,35 @@ export const LABELS_ANCHOR = 'city_names_big';
 // which throws away and rebuilds every loaded tile each time the threshold is crossed.
 const GLOBE_TO_FLAT = [6, 7];
 
-export const INITIAL_VIEW = { center: [-95, 60], zoom: 3, minZoom: 1, maxZoom: 15 };
+export const ZOOM_RANGE = { minZoom: 0, maxZoom: 15 };
+
+// points around the edge of Canada, [longitude, latitude]
+const EXTREMES = [
+	[-141, 69.6], [-141, 60.3], [-133, 54], [-125, 48.4], [-95, 49], [-82.5, 41.7], [-66, 43.4],
+	[-52.6, 47.5], [-55.7, 52.5], [-61.5, 66.6], [-61, 82], [-70, 83.1], [-95, 80], [-125, 75]
+];
+const MIDDLE = -96; // longitude at the centre of the view
+const MARGIN = 16; // pixels left clear around the country
+
+/**
+ * The starting view: the centre and zoom at which Canada just fits a map of this size.
+ * map.fitBounds() isn't used because on the globe it centres much too far north.
+ */
+export function canadaView(width, height) {
+	const rad = Math.PI / 180;
+	let lat = 62 * rad;
+	let x, y;
+	// seen on a globe of radius 1; move the centre until Canada is vertically centred
+	for (let i = 0; i < 8; i++) {
+		x = EXTREMES.map(([lng, p]) => Math.cos(p * rad) * Math.sin((lng - MIDDLE) * rad));
+		y = EXTREMES.map(([lng, p]) => Math.cos(lat) * Math.sin(p * rad) - Math.sin(lat) * Math.cos(p * rad) * Math.cos((lng - MIDDLE) * rad));
+		lat += (Math.max(...y) + Math.min(...y)) / 2;
+	}
+	const fit = (space, values) => (space - 2 * MARGIN) / (Math.max(...values) - Math.min(...values));
+	const radius = Math.max(Math.min(fit(width, x), fit(height, y)), 50);
+	// MapLibre's globe has a radius of 512 * 2^zoom / (2π cos latitude) pixels
+	return { center: [MIDDLE, lat / rad], zoom: Math.log2((radius * 2 * Math.PI * Math.cos(lat)) / 512) };
+}
 
 export function baseStyle() {
 	return {

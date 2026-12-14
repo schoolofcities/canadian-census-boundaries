@@ -389,12 +389,13 @@
 
 	@media (max-width: 700px) {
 		main { flex-direction: column-reverse; }
-		aside { width: 100%; height: 45vh; border-right: 0; }
+		aside { width: 100%; height: 45vh; border-right: 0; border-top: 2px solid var(--ink); }
 		section { min-height: 55vh; }
 		header { padding: 12px 24px; align-items: center; }
 		.mark { width: 32px; height: 32px; margin-bottom: 0; }
 		.mark path { vector-effect: none; } /* half-size mark, so half-width lines */
-		h1 { font-size: 19px; }
+		h1 { font-size: 21.3px; }
+		h1 span:not(.over) { display: inline-block; } /* "Boundary Viewer" on one line */
 		h1 .over { margin-bottom: 2px; font-size: 13px; }
 	}
 </style>

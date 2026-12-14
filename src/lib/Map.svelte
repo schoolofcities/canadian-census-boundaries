@@ -9,7 +9,7 @@
 	import 'maplibre-gl/dist/maplibre-gl.css';
 	import { onMount, untrack } from 'svelte';
 	import { tileUrl } from '$lib/dataUrl.js';
-	import { INITIAL_VIEW, LABELS_ANCHOR, baseStyle, addBasemapLayers } from '$lib/basemap.js';
+	import { ZOOM_RANGE, canadaView, LABELS_ANCHOR, baseStyle, addBasemapLayers } from '$lib/basemap.js';
 	import { RecentreControl } from '$lib/recentreControl.js';
 	import { LabelsControl } from '$lib/labelsControl.js';
 	import Search from '$lib/Search.svelte';
@@ -294,9 +294,9 @@
 	onMount(() => {
 		// census sources are credited in each layer's "About this data"; the map credits the basemap
 		map = new maplibregl.Map({ container, style: baseStyle(), hash: 'map', // #map=zoom/lat/lng, beside the layers (shareState.js)
-			 attributionControl: { compact: false }, ...INITIAL_VIEW });
+			 attributionControl: { compact: false }, ...canadaView(container.clientWidth, container.clientHeight), ...ZOOM_RANGE });
 		map.addControl(new maplibregl.NavigationControl(), 'top-left');
-		map.addControl(new RecentreControl(INITIAL_VIEW), 'top-left');
+		map.addControl(new RecentreControl(() => canadaView(container.clientWidth, container.clientHeight)), 'top-left');
 		map.addControl(new LabelsControl(), 'top-left');
 		map.addControl(new maplibregl.ScaleControl(), 'bottom-left');
 		map.on('load', () => {

@@ -2,7 +2,7 @@
 // e.g. the starting view of Canada. Add it right after the NavigationControl in the same
 // corner so it stacks under the zoom buttons:
 //
-//   map.addControl(new RecentreControl(INITIAL_VIEW), 'top-left');
+//   map.addControl(new RecentreControl(() => ({ center, zoom })), 'top-left');
 
 // crosshair / "re-centre" icon, drawn in the button's text colour
 const ICON = `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
@@ -12,7 +12,7 @@ const ICON = `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"
 </svg>`;
 
 export class RecentreControl {
-	/** @param {{ center: [number, number], zoom: number, pitch?: number, bearing?: number }} view */
+	/** @param {() => { center: [number, number], zoom: number }} view called on each click, as the window may have changed size */
 	constructor(view) {
 		this.view = view;
 	}
@@ -29,8 +29,7 @@ export class RecentreControl {
 		button.setAttribute('aria-label', 'Re-centre map');
 		button.innerHTML = ICON;
 		button.addEventListener('click', () => {
-			const { center, zoom, pitch = 0, bearing = 0 } = this.view;
-			map.flyTo({ center, zoom, pitch, bearing, essential: true });
+			map.flyTo({ ...this.view(), pitch: 0, bearing: 0, essential: true });
 		});
 
 		this.container.appendChild(button);

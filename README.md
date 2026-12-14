@@ -5,8 +5,6 @@ points and geography attribute file points. It does not include census counts or
 
 https://schoolofcities.github.io/canadian-census-boundaries/
 
-Made by Jeff Allen at the [School of Cities](https://schoolofcities.utoronto.ca/), University of Toronto.
-
 ## Development
 
 ```

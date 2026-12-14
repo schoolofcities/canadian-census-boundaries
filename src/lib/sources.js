@@ -170,6 +170,8 @@ export function description({ source, layer, year, method, format }) {
 		if (layer === 'fed') return `${UNICEN} Districts by representation order, with harmonized shorelines.`;
 		const notes = [UNICEN_CENSUS];
 		if (layer === 'ct' && year === 1971) notes.push('Jeff Allen made new 1971 tract boundaries, as the earlier digital version was highly generalized. He built them from Statistics Canada’s restored 1971 enumeration areas, compared them with paper maps and the existing tract file, and corrected discrepancies to match the paper maps. Sarnia and Sault Ste. Marie, which the enumeration areas did not cover, were copied from 1976 and adjusted using 1971 paper maps.');
+		if (layer === 'ct' && year === 1981) notes.push('Includes corrections made by Jeff Allen.');
+		if (layer === 'ct' && year === 1986) notes.push('Jeff Allen corrected a systematic spatial mismatch in the Ottawa metropolitan area; smaller mismatches elsewhere may remain.');
 		if (spatiallyCorrected(layer, year)) {
 			notes.push('Spatially corrected by Jeff Allen: the original Statistics Canada boundaries were offset from those of other years, in places by more than 200 metres, and were realigned by conflation.');
 		}
@@ -224,7 +226,8 @@ export function description({ source, layer, year, method, format }) {
 export function credit({ source, layer, year, url, licence, method, table, via, format }) {
 	if (via) return { name: `${source} via ${via}`, url, licence };
 	if (source === 'UNI·CEN') {
-		const corrected = spatiallyCorrected(layer, year) ? ', spatially corrected by Jeff Allen,' : '';
+		const corrected = spatiallyCorrected(layer, year) ? ', spatially corrected by Jeff Allen,'
+			: layer === 'ct' && [1971, 1981, 1986].includes(year) ? ', with corrections by Jeff Allen,' : '';
 		return { name: `${unicenOrigin(layer, year)}${corrected} via UNI·CEN`, url: url ?? UNICEN_COLLECTION, licence };
 	}
 	if (method === 'voronoi' || method === 'block-face') return { name: source, url, licence };

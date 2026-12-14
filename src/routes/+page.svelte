@@ -120,8 +120,6 @@
 	}
 </script>
 
-<svelte:head><title>Canadian Census Boundaries</title></svelte:head>
-
 <main>
 	<aside bind:this={panel}>
 		<header>

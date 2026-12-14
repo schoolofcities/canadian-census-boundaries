@@ -76,20 +76,6 @@
 		[choices[i], choices[i + by]] = [choices[i + by], choices[i]];
 	}
 
-	/** Size the small line of the title so that it is exactly as wide as the word under it. */
-	function fitAbove(node) {
-		const word = node.nextElementSibling;
-		const fit = () => {
-			node.style.fontSize = '';
-			const size = parseFloat(getComputedStyle(node).fontSize);
-			node.style.fontSize = `${(size * word.getBoundingClientRect().width) / node.getBoundingClientRect().width}px`;
-		};
-		const watch = new ResizeObserver(fit); // the word changes size on small screens
-		watch.observe(word);
-		document.fonts.ready.then(fit);
-		return { destroy: () => watch.disconnect() };
-	}
-
 	/** A new layer starts as the same kind as the last one, in a year not yet shown. */
 	function addLayer() {
 		const layer = choices.at(-1)?.layer ?? layers[0];
@@ -134,14 +120,14 @@
 	}
 </script>
 
-<svelte:head><title>Canadian Census Boundary Viewer</title></svelte:head>
+<svelte:head><title>Canadian Census Boundaries</title></svelte:head>
 
 <main>
 	<aside bind:this={panel}>
 		<header>
-			<h1><span class="over" use:fitAbove>Canadian Census</span> <span>Boundary</span> <span>Viewer</span></h1>
+			<h1><span class="light">Canadian</span> <span class="light">Census</span> <span>Boundaries</span></h1>
 			<!-- one area split again and again, as census geography is -->
-			<svg class="mark" viewBox="-1 -1 66 66" aria-hidden="true" fill="none">
+			<svg class="mark" viewBox="0 0 64 64" aria-hidden="true" fill="none">
 				<!-- finest first, so that the top layer lies over the others, as on the map -->
 				{#each [2, 1, 0] as level}
 					{@const line = markLines[Math.min(level, markLines.length - 1)]}
@@ -155,7 +141,7 @@
 			</button>
 			{#if aboutOpen}
 			<div transition:slide={sliding()}>
-			<p>Historical census boundaries and related geographic data in Canada are held in many places. I (Jeff Allen at the School of Cities, University of Toronto) built this map to save ourselves some time sourcing them in the future, as well as be able to quickly view and compare them without loading data into GIS. Hosting freely in case others find this useful as well.</p>
+			<p>Historical census boundaries and related geographic data in Canada are held in many places. I (Jeff Allen at the School of Cities, University of Toronto) built this map to save ourselves some time sourcing them in the future, as well as be able to quickly view and compare them with little hassle (e.g. loading data into GIS). Hosting freely in case others find this useful as well.</p>
 
 			<h2>About census boundaries</h2>
 			<p>For each census, Statistics Canada divides Canada into thousands of areas, ranging from provinces and territories down to single city blocks. Each area has an ID that links its boundary to census data on population, housing, income and more, and sometimes to other non-census data as well. Many of these boundaries are hierarchical, with smaller areas nesting inside larger ones.</p>
@@ -302,14 +288,20 @@
 	aside { position: relative; width: 340px; flex: none; overflow-y: auto; box-sizing: border-box; border-right: 2px solid var(--ink); }
 	section { flex: 1; min-width: 0; }
 
-	header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; background: #fff; color: var(--ink); border-bottom: 1px solid var(--ink); padding: 24px; }
-	.mark { flex: none; width: 64px; height: 64px; margin-bottom: 2px; overflow: visible; }
+	/* A faint grid of 11px cells. The words' baselines sit on its lines, and the mark, eight cells square,
+	   runs from the top of the first word to the foot of the last. */
+	header {
+		position: relative; height: 154px; box-sizing: border-box; padding: 0 24px; color: var(--ink); border-bottom: 1px solid var(--ink);
+		background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M0 0H11M0 0V11' stroke='%23e6e6e6' stroke-width='1' fill='none'/%3E%3C/svg%3E") 24px 0 / 11px 11px;
+	}
+	.mark { position: absolute; top: 33px; left: 222px; width: 88px; height: 88px; overflow: visible; }
 	.mark path { transition: stroke 0.2s; vector-effect: non-scaling-stroke; } /* widths in screen pixels, as on the map */
+	h1 { position: relative; top: 28px; margin: 0; font-size: 30px; font-weight: 700; line-height: 33px; letter-spacing: -0.035em; } /* baselines at 55, 88, 121 */
+	/* the margin takes up the space the letters carry on their left, so that their strokes start on the line */
+	h1 span { display: block; width: max-content; white-space: nowrap; margin-left: -2px; }
+	h1 .light { font-weight: 300; letter-spacing: -0.02em; }
 	.full-logo img { display: block; width: 220px; max-width: 100%; }
 	.full-logo { display: block; margin-top: 4px; border-top: 3px solid var(--ink); padding: 22px 24px 26px; }
-	h1 { margin: 0; font-size: 36px; font-weight: 700; line-height: 0.96; letter-spacing: -0.035em; }
-	h1 .over { margin-bottom: 7px; font-size: 18px; font-weight: 300; letter-spacing: 0; }
-	h1 span { display: block; width: max-content; white-space: nowrap; }
 
 	fieldset { border: 0; border-bottom: 2px solid var(--ink); margin: 0; padding: 14px 24px 18px; min-width: 0; }
 	/* a hidden layer fades as a whole, except the buttons that bring it back or move it */
@@ -391,11 +383,10 @@
 		main { flex-direction: column-reverse; }
 		aside { width: 100%; height: 45vh; border-right: 0; border-top: 2px solid var(--ink); }
 		section { min-height: 55vh; }
-		header { padding: 12px 24px; align-items: center; }
-		.mark { width: 32px; height: 32px; margin-bottom: 0; }
-		.mark path { vector-effect: none; } /* half-size mark, so half-width lines */
-		h1 { font-size: 21.3px; }
-		h1 span:not(.over) { display: inline-block; } /* "Boundary Viewer" on one line */
-		h1 .over { margin-bottom: 2px; font-size: 13px; }
+		header { height: 64px; background-size: 8px 8px; }
+		.mark { top: 16px; left: calc(24px + round(down, 100% - 80px, 8px)); width: 32px; height: 32px; }
+		.mark path { vector-effect: none; } /* a third of the size, so thinner lines */
+		h1 { top: 0; font-size: clamp(15.7px, 5.26vw, 21.3px); line-height: 64px; white-space: nowrap; }
+		h1 span { display: inline; margin-left: 0; }
 	}
 </style>

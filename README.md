@@ -1,4 +1,4 @@
-# Canadian Census Boundary Viewer
+# Canadian Census Boundaries
 
 An interactive map of historical and current census geography in Canada: boundaries, block-face
 points and geography attribute file points. It does not include census counts or other tabular data.

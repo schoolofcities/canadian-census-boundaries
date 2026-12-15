@@ -202,8 +202,7 @@
 			if (name) text.lastChild.textContent = name;
 			const details = [
 				p.ea ? `enumeration area ${p.ea}` : null,
-				p.areakm_net ? `${p.areakm_net.toLocaleString(undefined, { maximumFractionDigits: p.areakm_net < 10 ? 2 : 0 })} km²` : null,
-				p.source ? `source ${p.source}` : null
+				p.areakm_net ? `${p.areakm_net.toLocaleString(undefined, { maximumFractionDigits: p.areakm_net < 10 ? 2 : 0 })} km²` : null
 			].filter(Boolean).join(' · ');
 			if (details) text.appendChild(document.createElement('div')).textContent = details;
 		}

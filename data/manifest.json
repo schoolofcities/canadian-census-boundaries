@@ -1291,8 +1291,8 @@
     "republish": true,
     "url": "https://github.com/jamaps/CLTD",
     "file": "raw/postgres/vea/1976/vea_1976.gpkg",
-    "downloaded": "2026-12-02",
-    "sha256": "fe3ea23fe05601f9d9a5e25645faf83db8eeda04895110fb19b6ff07d81c858a",
+    "downloaded": "2026-12-14",
+    "sha256": "99884425e23c1e9006ce090c2d096de13e7431328e171c9551684fd740e795ac",
     "tiles": "1976_ea.pmtiles",
     "method": "voronoi"
   },

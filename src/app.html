@@ -14,10 +14,47 @@
 		<meta property="og:image" content="https://schoolofcities.github.io/canadian-census-boundaries/card.png" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Two maps side by side: census divisions across Canada, and 1971 and 2021 census tracts in central Toronto" />
 		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image:alt" content="Two maps side by side: census divisions across Canada, and 1971 and 2021 census tracts in central Toronto" />
+		<link rel="canonical" href="https://schoolofcities.github.io/canadian-census-boundaries/" />
+		<!-- for search engines and dataset catalogues; the licence differs by layer, so none is claimed here -->
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Dataset",
+				"name": "Canadian Census Boundaries",
+				"description": "Historical census boundaries and related geography for Canada, 1851 to 2026: census divisions, census subdivisions, census tracts, metropolitan areas, federal electoral districts, enumeration areas, dissemination areas and blocks. Viewable as an interactive map, with each layer's source credited. Boundaries only, with no census tables.",
+				"url": "https://schoolofcities.github.io/canadian-census-boundaries/",
+				"image": "https://schoolofcities.github.io/canadian-census-boundaries/card.png",
+				"keywords": ["census boundaries", "Canada", "census divisions", "census subdivisions", "census tracts", "dissemination areas", "enumeration areas", "federal electoral districts", "historical geography", "GIS", "PMTiles"],
+				"temporalCoverage": "1851/2026",
+				"spatialCoverage": { "@type": "Place", "name": "Canada" },
+				"isAccessibleForFree": true,
+				"creator": {
+					"@type": "Person",
+					"name": "Jeff Allen",
+					"affiliation": { "@type": "Organization", "name": "School of Cities, University of Toronto", "url": "https://schoolofcities.utoronto.ca/" }
+				}
+			}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
+		<!-- The page is drawn by scripts, so this is what search engines and other crawlers that don't
+		     run them read. Browsers with scripts on don't show it. Keep it in step with the About text. -->
+		<noscript>
+			<h1>Canadian Census Boundaries</h1>
+			<p>An interactive map for viewing historical census boundaries and related geography in Canada, from 1851 to 2026. It shows boundaries only, with no census tables or thematic data. This page needs JavaScript to draw the map.</p>
+			<h2>What you can view</h2>
+			<p>Layers can be added, coloured, reordered and compared across years: census divisions, census subdivisions, census tracts, census metropolitan areas and agglomerations, federal electoral districts, enumeration areas, aggregate dissemination areas, dissemination areas, dissemination blocks, the geography attribute file and block-face points. Units can be found by ID, and a link keeps the layers and map position.</p>
+			<h2>About this project</h2>
+			<p>Historical census boundaries and related geographic data in Canada are held in many places. Jeff Allen at the School of Cities, University of Toronto built this map to save time sourcing them in the future, and to view and compare them quickly without loading data into GIS. It is hosted freely in case others find it useful as well.</p>
+			<h2>About census boundaries</h2>
+			<p>For each census, Statistics Canada divides Canada into thousands of areas, ranging from provinces and territories down to single city blocks. Each area has an ID that links its boundary to census data on population, housing, income and more. Many of these boundaries are hierarchical, with smaller areas nesting inside larger ones. Boundaries are redrawn as places grow, municipalities merge, and definitions change, so an area with the same name or ID may not cover the same ground in another year.</p>
+			<h2>Data sources</h2>
+			<p>Statistics Canada publishes <a href="https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/index-eng.cfm">boundary files</a> for recent censuses, from 2001 to 2026. Data for earlier years come from places such as <a href="https://borealisdata.ca/dataverse/unicen_boundaries">UNI·CEN</a>, <a href="https://geo.scholarsportal.info/">Scholars GeoPortal</a>, university libraries, the <a href="https://open.canada.ca/">Open Government Portal</a> and individual research projects.</p>
+		</noscript>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>
